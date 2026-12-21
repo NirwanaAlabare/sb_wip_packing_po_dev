@@ -44,19 +44,21 @@
                         <tr>
                             <th>Tanggal & Waktu</th>
                             <th>Ukuran</th>
+                            <th>PO</th>
                             <th>Qty</th>
                         </tr>
                     </thead>
                     <tbody>
                         @if (count($latestRfts) < 1)
                             <tr>
-                                <td colspan="3" class="text-center">Data tidak ditemukan</td>
+                                <td colspan="4" class="text-center">Data tidak ditemukan</td>
                             </tr>
                         @else
                             @foreach ($latestRfts as $latestRft)
                                 <tr>
                                     <td>{{ $latestRft->updated_at }}</td>
                                     <td>{{ $latestRft->size }}</td>
+                                    <td>{{ $latestRft->po }}</td>
                                     <td>{{ $latestRft->total }}</td>
                                 </tr>
                             @endforeach

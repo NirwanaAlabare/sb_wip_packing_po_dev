@@ -57,10 +57,12 @@ class HistoryContent extends Component
         $latestOutputRfts = Rft::selectRaw('
                 output_rfts_packing_po.updated_at,
                 so_det.size as size,
+                COALESCE(ppic_master_so.po, "TEMPORARY") po,
                 count(output_rfts_packing_po.id) as total
             ')->
             leftJoin('master_plan', 'master_plan.id', '=', 'output_rfts_packing_po.master_plan_id')->
             leftJoin('so_det', 'so_det.id', '=', 'output_rfts_packing_po.so_det_id')->
+            leftJoin('laravel_nds.ppic_master_so', 'ppic_master_so.id', '=', 'output_rfts_packing_po.po_id')->
             where('output_rfts_packing_po.status', 'normal');
             if (Auth::user()) {
                 $latestOutputRfts->where('output_rfts_packing_po.created_by', Auth::user()->id);
@@ -73,7 +75,7 @@ class HistoryContent extends Component
             groupBy("output_rfts_packing_po.updated_at", "so_det.size")->
             orderBy("output_rfts_packing_po.updated_at", "desc")->
             orderBy("output_rfts_packing_po.created_at", "desc")->
-            limit("5")->get();
+            limit("10")->get();
 
         // $latestOutputDefects = Defect::selectRaw('
         //         output_defects_packing.updated_at,
